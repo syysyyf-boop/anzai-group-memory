@@ -4,6 +4,8 @@
 
 跑这套的群约 1000 人、日活 1500+ 条消息，跑了几个月。下面写的是设计取舍和踩过的坑，代码量不大。
 
+https://github.com/syysyyf-boop/anzai-group-memory
+
 ## 1. 记忆系统
 
 五层结构，存 PostgreSQL：
@@ -70,7 +72,7 @@ schema.sql           建表语句
 ## 跑起来
 
 ```bash
-git clone https://github.com/<you>/anzai-group-memory
+git clone https://github.com/syysyyf-boop/anzai-group-memory
 cd anzai-group-memory
 cp .env.example .env      # 填 QQ 号、群号、数据库、模型 key
 psql "$DATABASE_URL" -f schema.sql
@@ -83,7 +85,6 @@ npm start
 ```bash
 node lib/memjob.js --scope group_123456 --backfill --hours 48
 ```
-
 
 ## 配置说明
 
@@ -119,6 +120,7 @@ node lib/memjob.js --scope group_123456 --backfill --hours 48
 - 抽取失败只记日志不重试，接口挂掉会悄无声息地少记一天。
 - 去 AI 味的正则会误伤，命中时打 `[polish] 原文 → 改后` 日志，方便收紧。
 - 这套是按「QQ 群 + OneBot/Koishi」写的，换平台要改适配层。
+- `learnstyle.js` 会改写 `persona.md` 里的风格段，正则依赖段落格式，改格式会误伤。
 
 ## License
 
