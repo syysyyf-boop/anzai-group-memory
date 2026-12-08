@@ -1,0 +1,10 @@
+{
+  "_default": [
+    { "situation": "笑到极点、实在忍不住", "style": "绷不住了" },
+    { "situation": "表示无奈认了", "style": "行吧" },
+    { "situation": "觉得离谱", "style": "逆天" }
+  ],
+  "123456789": [
+    { "situation": "同意对方", "style": "确实" }
+  ]
+}

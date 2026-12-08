@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/*
+!data/group-style.example.json
+models/
+stickers/
+*.bak
+*.bak-*
+*.sql
+!schema.sql
+*.log
+.DS_Store
